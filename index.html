@@ -121,6 +121,96 @@ details summary{padding:8px 0;cursor:pointer}
 #impression{display:none}
 @media print{body>*:not(#impression){display:none!important}#impression{display:block}.recu-imp{background:none;font-size:12pt;width:72mm}}
 @media(min-width:900px){main{padding-top:20px}.tuiles-kpi{grid-template-columns:repeat(4,1fr)}.actions{grid-template-columns:repeat(4,1fr)}.act.gros{grid-column:auto;flex-direction:column;font-size:15px;padding:12px 6px}}
+/* ===== Interface 1.1 : bleu, blanc, rouge, noir ===== */
+:root{--rouge:#D32F2F;--rouge2:#C62828;--noir:#111;--vert:#0D47A1;--orange:#C62828;--violet:#111;--fond:#fff;--bord:#C3CCDA;--gris:#4A5568;--texte:#111;--pale:#EFF4FC}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #111;outline-offset:2px}
+header{padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top));min-height:62px}
+header .logo{width:40px;height:40px}
+header h1{font-size:20px;font-weight:800}
+.lien-pro{min-height:44px;border:1px solid #8FB2E6;background:none;border-radius:8px;padding:0 12px;font-size:13px;font-weight:600}
+.badge-pro{background:#111;color:#fff;border-radius:5px;padding:3px 7px;font-size:12px}
+header .badge-pro{background:#fff;color:var(--bleu);font-size:13px;padding:5px 9px}
+main{padding:14px 16px calc(150px + env(safe-area-inset-bottom))}
+nav#nav{background:var(--bleu);border:0;height:calc(68px + env(safe-area-inset-bottom))}
+nav#nav button{color:#fff;font-size:12.5px;font-weight:600;gap:4px;justify-content:center;padding:4px 1px;min-width:0}
+nav#nav button.actif{background:#fff;color:var(--bleu);font-weight:700}
+.btn{border-radius:10px;border-color:var(--bleu3);background:var(--bleu3);color:var(--bleu);font-weight:700}
+.btn.danger-l{background:#fff;border-color:#F0B9B9;color:var(--rouge2)}
+.btn.wa{background:var(--bleu3);border-color:var(--bleu3);color:var(--bleu)}
+.btn.mini{min-height:44px}
+.bande{color:#fff;margin:-14px -16px 16px;padding:16px;box-shadow:0 0 0 100vmax var(--c);clip-path:inset(0 -100vmax);background:var(--c)}
+.bande.bleu{--c:#0D47A1;padding-top:6px}.bande.noir{--c:#111}.bande.rouge-f{--c:#B71C1C}
+.bande .lib{font-size:15px;color:#E3EDFB}.bande .val{display:block;font-size:clamp(34px,13vw,54px);line-height:1.1;font-weight:800;letter-spacing:-1px;overflow-wrap:anywhere}
+.bande .sous{font-size:14px;color:#E3EDFB}
+.barre{display:flex;gap:3px;height:14px;margin:16px 0 10px;border-radius:3px;overflow:hidden;background:rgba(255,255,255,.22)}
+.barre i{display:block;background:#fff}.barre i+i{background:#FF8A80}
+.parts{display:flex;justify-content:space-between;gap:16px}.parts>div{min-width:0}.parts>div+div{text-align:right}
+.parts span{display:block;font-size:13px;color:#E3EDFB}.parts b{font-size:19px}
+.bande .recherche{margin:0}.bande .recherche .btn{background:none;border-color:#8FB2E6;color:#fff;padding:0 12px;font-size:14px}
+.bande input{border:0;color:#111}
+.act{background:var(--bleu3);box-shadow:none;border-radius:12px;min-height:80px;justify-content:center;font-size:14px;font-weight:700;overflow-wrap:anywhere}
+.act svg{width:26px;height:26px}
+.act.gros{background:var(--rouge);font-size:24px;font-weight:800;min-height:72px;gap:14px;padding:12px}.act.gros svg{width:32px;height:32px}
+.acces{width:100%;min-height:56px;border:0;border-radius:10px;background:#111;color:#fff;padding:8px 16px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600;text-align:left}
+.acces b{font-size:19px;white-space:nowrap}.acces .badge-pro{background:#fff;color:#111}
+.acces.clair{background:var(--bleu3);color:var(--bleu)}
+.carte{box-shadow:none;border-radius:0;padding:4px 0 8px;margin-bottom:16px}
+.carte h4{font-size:17px;color:#111}
+.carte .btn{margin-top:6px}
+.ligne{min-height:46px;border-color:#D9DFE8}
+.ligne.total{border-top-color:#111}
+.pastille{border-radius:6px}.pastille.rouge,.pastille.orange{background:none;color:var(--rouge2);padding-right:0}.pastille.vert{background:var(--bleu3);color:var(--bleu)}
+.kpi{box-shadow:none;border:0;background:var(--bleu3);border-radius:12px}
+input[type=text],input[type=search],input[type=tel],input[type=password],input[type=date],input:not([type]),select{border-color:#8794A8;border-radius:10px;min-height:48px}
+.bande input[type=search]{border:0}
+.champ{font-size:14px;color:#111}
+.puces{gap:7px;scrollbar-width:none}.puces::-webkit-scrollbar{display:none}
+.puces button{border:0;border-radius:8px;background:var(--bleu3);color:var(--bleu);font-weight:600;min-height:44px;padding:0 13px}
+.grille{grid-template-columns:repeat(3,minmax(0,1fr))}
+.produit{position:relative;box-shadow:none;border:0;border-radius:12px;background:var(--pale);padding:8px 8px 9px;min-height:158px;gap:3px;color:#111}
+.produit.pris{box-shadow:inset 0 0 0 3px var(--bleu)}
+.produit.vide{opacity:1;background:#F0F1F3}.produit.vide .dessin{opacity:.4}
+.dessin{height:58px;width:100%;display:flex;align-items:center;justify-content:center}.dessin svg{width:54px;height:54px}
+.p-nom{font-size:14px;overflow-wrap:anywhere}.p-prix{white-space:nowrap}.p-stock{font-size:13px;font-weight:600}.p-stock.bas{color:var(--rouge2)}
+.p-qte{position:absolute;top:6px;right:6px;min-width:28px;height:28px;padding:0 6px;border-radius:14px;background:var(--rouge);color:#fff;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.barre-panier{bottom:calc(68px + env(safe-area-inset-bottom));padding:0}
+.barre-panier>*{box-shadow:none}
+#bp-ouvrir{width:100%;min-height:66px;border:0;background:var(--rouge);color:#fff;padding:6px 20px;display:flex;align-items:center;justify-content:space-between;text-align:left}
+#bp-ouvrir small{display:block;font-size:13px}#bp-ouvrir b{font-size:23px}#bp-ouvrir .go{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}#bp-ouvrir svg{width:22px;height:22px}
+.item{box-shadow:none;border-radius:0;border-bottom:1px solid #D9DFE8;padding:12px 0;min-height:62px}.liste{gap:0}
+.i-txt b{font-size:16px}.i-txt small{font-size:14px}
+.cli{border-bottom:1px solid #D9DFE8;padding:14px 0;display:flex;flex-direction:column;gap:10px}
+.cli-h{display:flex;align-items:center;gap:12px;border:0;background:none;padding:0;text-align:left;width:100%}
+.lettre{width:46px;height:46px;border-radius:10px;background:var(--bleu3);color:var(--bleu);font-size:19px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.doit{font-size:20px;font-weight:800;color:var(--rouge2);white-space:nowrap}
+.cli .btn{min-height:48px;font-size:15px;padding:6px 8px}
+.menu{gap:10px}.menu-item{box-shadow:none;background:var(--bleu3);color:var(--bleu);border-radius:12px;min-height:62px;font-weight:700}
+.feuille-fond{background:rgba(8,20,45,.6)}
+.f-tete{padding:10px 16px;border:0}.f-tete h3{font-size:21px;font-weight:800}
+.f-tete .x{width:44px;height:44px;border-radius:8px;background:var(--bleu3);color:var(--bleu);padding:0}
+.f-corps{padding-top:4px}.feuille{max-height:96vh;max-height:96dvh}.ligne>b{white-space:nowrap}
+.f-pied .btn{min-height:52px}.f-pied .btn.valider{flex:3;min-height:60px;font-size:19px;font-weight:800;background:var(--rouge);border-color:var(--rouge);color:#fff}
+.pl{display:flex;align-items:center;gap:8px;min-height:60px;border-color:#D9DFE8;padding:6px 0}
+.pl-txt{flex:1;min-width:0;font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.pl-txt span{display:flex;align-items:center;gap:5px;font-size:14px;font-weight:400;color:var(--gris);margin-top:3px}
+.pl-txt input.pu{width:78px;min-height:44px;padding:4px 6px;font-size:16px;color:#111}
+.pl-ctrl{gap:5px}.pl-ctrl button{width:44px;height:44px;border:0;background:var(--bleu3);color:var(--bleu);font-weight:700;font-size:24px;line-height:1;padding:0}.pl-ctrl button+input+button{background:var(--bleu);color:#fff}
+.pl-ctrl input{width:50px!important;min-height:44px!important;padding:4px 2px!important;font-weight:800;border-color:transparent!important}
+.total-l{align-items:baseline;font-size:17px;font-weight:600;padding:0}.total-l b{font-size:32px;font-weight:800}
+.modes button{border:0;border-radius:10px;min-height:74px;background:var(--bleu3);color:var(--bleu);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:6px 2px}.modes button svg{width:26px;height:26px}
+.modes button.actif{background:var(--bleu);color:#fff}
+.billets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}.billets button{border:0;border-radius:8px;min-height:48px;padding:0 2px;background:var(--bleu3);color:var(--bleu);font-weight:700;font-size:14px}.billets button.actif{background:var(--bleu);color:#fff}
+#z-credit{display:flex;flex-direction:column;gap:10px}
+.rendu{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:54px;border-radius:10px;background:#111;color:#fff;padding:6px 16px;margin-top:10px;font-size:15px;font-weight:600}.rendu:empty{display:none}.rendu b{font-size:25px;font-weight:800;white-space:nowrap}.rendu.manque{background:#B71C1C}
+.toast{background:#111}.toast.ok{background:#111}
+#bienvenue{background:var(--bleu)}
+.avis{background:#B71C1C;color:#fff;border-radius:10px;padding:12px 14px;margin:8px 0;font-size:15px}
+textarea.code{width:100%;min-height:84px;border:1px solid #8794A8;border-radius:10px;padding:10px;font:600 17px/1.45 ui-monospace,Consolas,monospace;text-transform:uppercase;resize:none;color:#111}
+@media(max-width:350px){.grille{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:600px){.grille{grid-template-columns:repeat(auto-fill,minmax(136px,1fr))}.bande .val{font-size:54px}}
+@media(min-width:900px){.act.gros{grid-column:1/-1;flex-direction:row;font-size:24px;min-height:72px}.actions{grid-template-columns:repeat(3,1fr)}main{padding-top:14px}nav#nav button{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.feuille{animation:none}}
 </style>
 </head>
 <body>
@@ -134,7 +224,7 @@ details summary{padding:8px 0;cursor:pointer}
 <div id="impression"></div>
 <script>
 const LOGO = '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><g transform="translate(0 0) scale(1.0)"><path d="M75.28 50.14A33 33 0 1 1 49.86 24.72" fill="none" stroke="#D32F2F" stroke-width="9.0" stroke-linecap="round"/><path d="M64.50 19.76A43 43 0 0 1 80.24 35.50" fill="none" stroke="#D32F2F" stroke-width="7.0" stroke-linecap="round"/><path d="M67.41 11.09A52 52 0 0 1 88.91 32.59" fill="none" stroke="#D32F2F" stroke-width="7.0" stroke-linecap="round" opacity="0.55"/><path transform="translate(43 57) scale(1.12) translate(-32 -35)" d="M28 14h8v10h9v7h-9v13c0 3 2 4 4 4h5v7h-7c-7 0-10-4-10-10V31h-6v-7h6z" fill="#1565C0"/></g></svg>';
-/* ---------- Licence Pro : HMAC-SHA256 (implémentation autonome, fonctionne hors ligne) ---------- */
+/* ---------- Licence Pro : l'appli VÉRIFIE les codes, elle ne peut pas en fabriquer (fonctionne hors ligne) ---------- */
 const LIC = (() => {
   const K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
   function sha256(bytes) {
@@ -161,38 +251,53 @@ const LIC = (() => {
     return out;
   }
   const enc = s => new TextEncoder().encode(s);
-  function hmac(key, msg) {
-    let k = enc(key); if (k.length > 64) k = sha256(k);
-    const kp = new Uint8Array(64); kp.set(k);
-    const ip = kp.map(x => x ^ 0x36), op = kp.map(x => x ^ 0x5c), mb = enc(msg);
-    const inner = new Uint8Array(64 + mb.length); inner.set(ip); inner.set(mb, 64);
-    const ih = sha256(inner); const outer = new Uint8Array(96); outer.set(op); outer.set(ih, 64);
-    return sha256(outer);
-  }
   const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';   // 32 caractères sans 0/O, 1/I
   function b32(bytes) { let bits = 0, v = 0, s = ''; for (const x of bytes) { v = (v << 8) | x; bits += 8; while (bits >= 5) { s += A[(v >>> (bits - 5)) & 31]; bits -= 5; } } if (bits) s += A[(v << (5 - bits)) & 31]; return s; }
   function d32(s) { const out = []; let bits = 0, v = 0; for (const ch of s) { const i = A.indexOf(ch); if (i < 0) return null; v = (v << 5) | i; bits += 5; if (bits >= 8) { out.push((v >>> (bits - 8)) & 255); bits -= 8; } } return new Uint8Array(out); }
   const EPOQUE = Date.UTC(2025, 0, 1);
-  const SECRET = 'TERIYATECH|Boutique|Markala|2026|k9Qw7Zt2Lm';
-  // jours depuis 2025-01-01 (65535 = à vie)
-  function generer(deviceId, expiration) {
-    const j = expiration ? Math.round((Date.UTC(+expiration.slice(0, 4), +expiration.slice(5, 7) - 1, +expiration.slice(8, 10)) - EPOQUE) / 86400000) : 65535;
-    const sig = hmac(SECRET, deviceId.toUpperCase() + '|' + j);
-    const b = new Uint8Array([j >> 8, j & 255, ...sig.slice(0, 6)]);
-    return b32(b).match(/.{1,4}/g).join('-');
+  const nettoyer = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  // Courbe secp128r1 (signature de Schnorr). La clé qui FABRIQUE les codes n'est pas dans ce fichier.
+  const B = typeof BigInt === 'function' ? BigInt : null;
+  const hx = s => B('0x' + s);
+  const Z = B && B(0), U = B && B(1);
+  const P = B && hx('FFFFFFFDFFFFFFFFFFFFFFFFFFFFFFFF'), N = B && hx('FFFFFFFE0000000075A30D1B9038A115'), CA = B && P - B(3);
+  const G = B && [hx('161FF7528B899B2D0C28607CA52C5B86'), hx('CF5AC8395BAFEB13C02DA292DDED7A83')];
+  const mod = (a, m) => { const r = a % m; return r < Z ? r + m : r; };
+  function inv(a, m) { let r0 = m, r1 = mod(a, m), t0 = Z, t1 = U; while (r1 > Z) { const q = r0 / r1; [r0, r1] = [r1, r0 - q * r1]; [t0, t1] = [t1, t0 - q * t1]; } return mod(t0, m); }
+  function plusPt(p, q) {
+    if (!p) return q; if (!q) return p;
+    let l;
+    if (p[0] === q[0]) { if (mod(p[1] + q[1], P) === Z) return null; l = mod((B(3) * p[0] * p[0] + CA) * inv(B(2) * p[1], P), P); }
+    else l = mod((q[1] - p[1]) * inv(q[0] - p[0], P), P);
+    const x = mod(l * l - p[0] - q[0], P); return [x, mod(l * (p[0] - x) - p[1], P)];
   }
+  function foisPt(k, p) { let r = null; while (k > Z) { if (k & U) r = plusPt(r, p); p = plusPt(p, p); k >>= U; } return r; }
+  const enNb = o => { let h = ''; for (const x of o) h += (x < 16 ? '0' : '') + x.toString(16); return hx(h || '0'); };
+  const enOct = (v, n) => { const h = v.toString(16).padStart(2 * n, '0'); const o = new Uint8Array(n); for (let i = 0; i < n; i++) o[i] = parseInt(h.substr(2 * i, 2), 16); return o; };
+  const message = (id, j) => 'TB2|' + String(id).toUpperCase() + '|' + j + '|';
+  function defi(R, id, j) { return sha256(enc(message(id, j) + R[0].toString(16).padStart(32, '0'))).slice(0, 8); }
+  const PUB = B && [hx('4E222010886B153DDBCDE9A70C03FDD0'), hx('F491A36E395C448CA92339399B101FEE')];
+  const memo = {};
   function verifier(deviceId, code) {
-    const s = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-    const b = d32(s); if (!b || b.length < 8) return null;
-    const j = (b[0] << 8) | b[1];
-    const sig = hmac(SECRET, deviceId.toUpperCase() + '|' + j).slice(0, 6);
-    if (!sig.every((x, i) => x === b[2 + i])) return null;
+    const cle = deviceId + '|' + code; if (cle in memo) return memo[cle];
+    return (memo[cle] = controler(deviceId, code));
+  }
+  // jours depuis 2025-01-01 (65535 = à vie)
+  function controler(deviceId, code) {
+    if (!B) return null;
+    const s = nettoyer(code); if (s.length !== 42) return null;
+    const b = d32(s); if (!b || b.length !== 26) return null;
+    const j = (b[0] << 8) | b[1], e = b.slice(2, 10), sv = enNb(b.slice(10));
+    if (sv >= N) return null;
+    const R = plusPt(foisPt(sv, G), foisPt(N - enNb(e), PUB)); if (!R) return null;
+    const h = defi(R, deviceId, j); if (!h.every((x, i) => x === e[i])) return null;
     if (j === 65535) return { aVie: true, expiration: '' };
-    const d = new Date(EPOQUE + j * 86400000);
-    return { aVie: false, expiration: d.toISOString().slice(0, 10) };
+    return { aVie: false, expiration: new Date(EPOQUE + j * 86400000).toISOString().slice(0, 10) };
   }
   function nouvelId() { const r = crypto.getRandomValues(new Uint8Array(5)); return b32(r).slice(0, 6); }
-  return { generer, verifier, nouvelId };
+  // ancien format (13 caractères), remplacé en version 1.1
+  const ancien = c => nettoyer(c).length === 13;
+  return { verifier, nouvelId, ancien };
 })();
 
 /* ---------- Langues : français / bambara (bamanankan) ---------- */
@@ -210,14 +315,14 @@ const TXT = {
     nom: 'Nom', tel: 'Téléphone', categorie: 'Catégorie', unite: 'Unité', prixAchat: "Prix d'achat", prixVente: 'Prix de vente', enStock: 'En stock', seuil: 'Alerte à partir de',
     nouvelArticle: '+ Nouvel article', entree: '+ Entrée', inventaire: 'Compter', dette: 'Doit', doitTotal: 'Total des crédits',
     rembourser: 'Encaisser un remboursement', rappel: 'Rappel WhatsApp', historique: 'Historique', aucunClient: 'Aucun client à crédit.',
-    nouvelAchat: '+ Nouvel achat', payerFournisseur: 'Payer le fournisseur', fournisseur: 'Fournisseur', resteFournisseur: 'À payer',
-    nouvelleDepense: '+ Nouvelle dépense', montant: 'Montant', note: 'Note', date: 'Date',
+    nouvelAchat: '+ Achat', payerFournisseur: 'Payer le fournisseur', fournisseur: 'Fournisseur', resteFournisseur: 'À payer',
+    nouvelleDepense: '+ Dépense', montant: 'Montant', note: 'Note', date: 'Date',
     ventes: 'Ventes', coutMarchandises: 'Coût des articles vendus', beneficeBrut: 'Bénéfice sur les ventes', beneficeNet: 'Bénéfice net (après dépenses)',
     auj: "Aujourd'hui", semaine: 'Cette semaine', mois: 'Ce mois', moisDernier: 'Mois dernier',
     pro: 'Version Pro', gratuit: 'Version gratuite', activer: 'Activer la version Pro', codePro: 'Code Pro', idAppareil: 'Numéro de cet appareil',
     reserveePro: 'Fonction de la version Pro', boutique: 'Ma boutique', langue: 'Langue', codeSecret: 'Code secret (facultatif)',
     exporter: 'Enregistrer une copie', importer: 'Restaurer une copie', bienvenue: 'Bienvenue', commencer: 'Commencer',
-    oui: 'Oui', non: 'Non', stockBas: 'Stock bas', epuise: 'Épuisé', confirmer: 'Confirmer', deverrouiller: 'Ouvrir'
+    oui: 'Oui', non: 'Non', stockBas: 'Stock bas', epuise: 'Épuisé', confirmer: 'Confirmer', deverrouiller: 'Ouvrir', encaisser: 'Encaisser'
   },
   bm: {
     accueil: 'Daminɛ', vendre: 'Feere', stock: 'Feerefɛnw', credit: 'Juru', plus: 'Fɛn wɛrɛw',
@@ -239,7 +344,7 @@ const TXT = {
     pro: 'Pro', gratuit: 'Fu', activer: 'Pro daminɛ', codePro: 'Pro kode', idAppareil: 'Nin minɛn nimɔrɔ',
     reserveePro: 'Pro dɔrɔn de bɛ nin kɛ', boutique: 'N ka butiki', langue: 'Kan', codeSecret: 'Gundo kode',
     exporter: 'Kunnafoniw mara', importer: 'Kunnafoniw segin', bienvenue: 'I bisimila', commencer: 'A daminɛ',
-    oui: 'Ɔwɔ', non: 'Ayi', stockBas: 'A bɛ ban', epuise: 'A banna', confirmer: 'A sɛmɛntiya', deverrouiller: 'A da wuli'
+    oui: 'Ɔwɔ', non: 'Ayi', stockBas: 'A bɛ ban', epuise: 'A banna', confirmer: 'A sɛmɛntiya', deverrouiller: 'A da wuli', encaisser: 'Juru sarali'
   }
 };
 
@@ -314,7 +419,7 @@ const estPro = () => { const s = statutPro(); return !!(s && !s.expire); };
 function exigerPro() {
   if (estPro()) return true;
   feuille({ titre: t('reserveePro'), corps: `<div class="pro-pub">${iconePro()}<p>La version <b>Pro</b> débloque : achats et fournisseurs, dépenses, calcul du <b>bénéfice</b> et rapports, articles et clients <b>illimités</b>.</p>
-    <p>Contactez <b>TERIYATECH-Services</b> (Markala) au <b>69 53 69 06</b> en donnant le numéro de cet appareil : <b class="mono">${esc(S.deviceId)}</b></p></div>`,
+    <p>Contactez <b>TERIYATECH-Services</b> (Markala) au <b>79 17 96 88</b> en donnant le numéro de cet appareil : <b class="mono">${esc(S.deviceId)}</b></p></div>`,
     boutons: [[t('activer'), 'primaire', () => { fermerFeuille(); ecranLicence(); }], [t('fermer'), '', fermerFeuille]] });
   return false;
 }
@@ -389,11 +494,12 @@ let VUE = 'accueil';
 function aller(v) {
   VUE = v; fermerFeuille();
   $$('#nav button').forEach(b => b.classList.toggle('actif', b.dataset.v === v || (b.dataset.v === 'plus' && ['achats', 'depenses', 'rapports', 'parametres'].includes(v))));
-  window.scrollTo(0, 0);
+  titreVue(); window.scrollTo(0, 0);
   ({ accueil: vueAccueil, vendre: vueVendre, stock: vueStock, credit: vueCredit, plus: vuePlus, achats: vueAchats, depenses: vueDepenses, rapports: vueRapports, parametres: vueParametres }[v])();
 }
+const titreVue = () => { $('#nom-boutique').textContent = VUE === 'accueil' ? (S.boutique.nom || 'TERIYATECH Boutique') : t(VUE); };
 function chrome() {
-  $('#nom-boutique').textContent = S.boutique.nom || 'TERIYATECH Boutique';
+  titreVue();
   $('#statut-pro').innerHTML = estPro() ? iconePro() : `<button class="lien-pro" onclick="ecranLicence()">${t('gratuit')}</button>`;
   $('#nav').innerHTML = NAV.map(([k, i]) => `<button data-v="${k}">${i}<span>${t(k)}</span></button>`).join('');
   $$('#nav button').forEach(b => b.onclick = () => aller(b.dataset.v));
@@ -406,20 +512,20 @@ function vueAccueil() {
   const b = bilan(auj(), auj());
   const alertes = S.articles.filter(a => a.actif !== false && a.stock <= (a.seuil || 0)).sort((x, y) => x.stock - y.stock);
   const pro = estPro();
+  const mouv = b.encaisse + b.creditDonne, part = mouv ? Math.round(b.encaisse / mouv * 100) : 0;
   $('#vue').innerHTML = `
-    <div class="tuiles-kpi">
-      <div class="kpi bleu"><span>${t('ventesJour')}</span><b>${fmt(b.ca)}</b><small>${b.n} ${t('ventes').toLowerCase()}</small></div>
-      <div class="kpi vert"><span>${t('encaisseJour')}</span><b>${fmt(b.encaisse)}</b></div>
-      <div class="kpi orange" data-go="credit"><span>${t('creditsRecevoir')}</span><b>${fmt(totalCredits())}</b></div>
-      <div class="kpi ${pro ? 'violet' : 'gris'}" data-go="rapports"><span>${t('beneficeJour')} ${pro ? '' : iconePro()}</span><b>${pro ? fmt(b.net) : '•••'}</b><small>${pro ? t('ventes') + ' − ' + t('coutMarchandises').toLowerCase() + ' − ' + t('depenses').toLowerCase() : ''}</small></div>
-    </div>
+    <div class="bande bleu"><span class="lib">${t('ventesJour')}</span><b class="val">${fmt(b.ca)}</b><span class="sous">${b.n} ${S.langue === 'fr' && b.n < 2 ? 'vente' : t('ventes').toLowerCase()}</span>
+      <div class="barre">${mouv ? `<i style="width:${part}%"></i><i style="flex:1"></i>` : ''}</div>
+      <div class="parts"><div><span>${t('encaisseJour')}</span><b>${fmt(b.encaisse)}</b></div><div><span>${t('aCredit')}</span><b>${fmt(b.creditDonne)}</b></div></div></div>
     <div class="actions">
       <button class="act gros" data-go="vendre">${NAV[1][1]}<span>${t('vendre')}</span></button>
-      <button class="act" id="ac-remb">${NAV[3][1]}<span>${t('rembourser')}</span></button>
+      <button class="act" id="ac-remb">${ICO('<path d="M12 3v11M8 10l4 4 4-4M4 16v4h16v-4"/>')}<span>${t('encaisser')}</span></button>
       <button class="act" data-go="achats">${NAV[2][1]}<span>${t('nouvelAchat').replace('+ ', '')}</span></button>
-      <button class="act" data-go="depenses">${ICO('<path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>')}<span>${t('nouvelleDepense').replace('+ ', '')}</span></button>
+      <button class="act" data-go="depenses">${ICO('<path d="M3 7h18v12H3zM3 11h18M7 15h4"/>')}<span>${t('nouvelleDepense').replace('+ ', '')}</span></button>
     </div>
-    <div class="carte"><h4>${t('alertesStock')}</h4>${alertes.length ? alertes.slice(0, 8).map(a => `<div class="ligne"><span>${esc(a.nom)}</span><span class="pastille ${a.stock <= 0 ? 'rouge' : 'orange'}">${nombre(a.stock)} ${esc(a.unite || '')}</span></div>`).join('') : `<p class="muet">${t('aucuneAlerte')}</p>`}</div>`;
+    <button class="acces clair" data-go="credit"><span>${t('creditsRecevoir')}</span><b>${fmt(totalCredits())}</b></button>
+    <button class="acces" data-go="rapports"><span>${t('beneficeJour')}</span>${pro ? `<b>${fmt(b.net)}</b>` : iconePro()}</button>
+    <div class="carte" style="margin-top:18px"><h4>${t('alertesStock')}</h4>${alertes.length ? alertes.slice(0, 8).map(a => `<div class="ligne"><span>${esc(a.nom)}</span><span class="pastille rouge">${a.stock <= 0 ? t('epuise') : nombre(a.stock) + ' ' + esc(a.unite || '')}</span></div>`).join('') : `<p class="muet">${t('aucuneAlerte')}</p>`}</div>`;
   $$('[data-go]').forEach(x => x.onclick = () => aller(x.dataset.go));
   $('#ac-remb').onclick = () => { aller('credit'); };
 }
@@ -432,7 +538,7 @@ let CAT = '', RECH = '';
 function vueVendre() {
   const cats = [...new Set(S.articles.filter(a => a.actif !== false).map(a => a.cat).filter(Boolean))];
   $('#vue').innerHTML = `
-    <div class="recherche"><input type="search" id="rech" placeholder="${t('rechercher')}" value="${esc(RECH)}"><button class="btn" id="libre">${t('montantLibre')}</button></div>
+    <div class="bande bleu"><div class="recherche"><input type="search" id="rech" aria-label="${t('rechercher')}" placeholder="${t('rechercher')}" value="${esc(RECH)}"><button class="btn" id="libre">${t('montantLibre')}</button></div></div>
     <div class="puces">${['', ...cats].map(c => `<button data-c="${esc(c)}" class="${c === CAT ? 'actif' : ''}">${c ? esc(c) : t('toutes')}</button>`).join('')}</div>
     <div class="grille" id="grille"></div>
     <div class="barre-panier" id="barre-panier"></div>`;
@@ -441,10 +547,31 @@ function vueVendre() {
   $('#libre').onclick = montantLibre;
   grille(); barrePanier();
 }
+/* Dessin d'un article, choisi d'après son nom */
+const FORMES = {
+  sac: ['M13 12Q24 6 35 12L32 16Q42 28 38 41Q24 46 10 41Q6 28 16 16Z', 'M15 24h18v12H15z'],
+  bouteille: ['M20 3h8v9l6 7v23a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3V19l6-7z', 'M14 25h20v11H14z'],
+  canette: ['M15 5h18l3 5v28l-3 5H15l-3-5V10z', 'M12 17h24v14H12z'],
+  savon: ['M8 15h32a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V20a5 5 0 0 1 5-5z', 'M11 21h26v11H11z'],
+  paquet: ['M10 6h28v37H10z', 'M14 16h20v16H14z'],
+  sachet: ['M10 5h28l-3 5 3 28-3 5H13l-3-5 3-28z', 'M15 18h18v13H15z'],
+  bougie: ['M24 2q7 7 0 13q-7-6 0-13zM17 18h14v26H17z', 'M17 26h14v9H17z'],
+  telephone: ['M14 3h20a3 3 0 0 1 3 3v36a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z', 'M15 9h18v26H15z']
+};
+const INDICES = [[/\b(savon|savonnette|lessive|omo)/, 'savon'], [/\b(huile|eau|jus|vinaigre|javel|sirop|tulu|litres?)\b/, 'bouteille'], [/\b(boisson|coca|fanta|sprite|soda|canette|biere|malta)/, 'canette'],
+  [/\b(bougie|allumette)/, 'bougie'], [/\b(telephone|recharge|carte|orange|moov|telecel|credit)\b/, 'telephone'], [/\b(lait|cafe|nescafe|poudre|sachet|biscuit|bonbon|pates?|macaroni|spaghetti)/, 'sachet'],
+  [/\b(riz|malo|farine|mil|mais|sorgho|fonio|oignon|sel|haricot|arachide|ciment|charbon|pomme|sac)\b/, 'sac']];
+function dessin(a) {
+  const n = String(a.nom || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const f = FORMES[(INDICES.find(x => x[0].test(n)) || [0, a.unite === 'l' ? 'bouteille' : a.unite === 'sac' ? 'sac' : 'paquet'])[1]];
+  let h = 0; for (const c of n) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const [x, y] = [['#0D47A1', '#D32F2F'], ['#D32F2F', '#0D47A1'], ['#111111', '#D32F2F'], ['#1565C0', '#111111']][h % 4];
+  return `<span class="dessin"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="${f[0]}" fill="${x}"/><path d="${f[1]}" fill="#fff"/><circle cx="24" cy="${f === FORMES.savon ? 26.5 : f === FORMES.canette || f === FORMES.sachet || f === FORMES.paquet ? 24 : f === FORMES.telephone ? 22 : 30.5}" r="4" fill="${y}"/></svg></span>`;
+}
 function grille() {
   const q = RECH.trim().toLowerCase();
   const l = S.articles.filter(a => a.actif !== false && (!CAT || a.cat === CAT) && (!q || a.nom.toLowerCase().includes(q))).sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
-  $('#grille').innerHTML = l.length ? l.map(a => `<button class="produit ${a.stock <= 0 ? 'vide' : ''}" data-id="${a.id}"><span class="p-nom">${esc(a.nom)}</span><span class="p-prix">${fmt(a.pv)}</span><span class="p-stock ${a.stock <= (a.seuil || 0) ? 'bas' : ''}">${nombre(a.stock)} ${esc(a.unite || '')}</span></button>`).join('')
+  $('#grille').innerHTML = l.length ? l.map(a => `<button class="produit ${a.stock <= 0 ? 'vide' : ''}" data-id="${a.id}">${dessin(a)}<span class="p-nom">${esc(a.nom)}</span><span class="p-prix">${fmt(a.pv)}</span><span class="p-stock ${a.stock <= (a.seuil || 0) ? 'bas' : ''}">${a.stock <= 0 ? t('epuise') : nombre(a.stock) + ' ' + esc(a.unite || '')}</span></button>`).join('')
     : `<p class="muet" style="grid-column:1/-1">${S.articles.length ? '—' : 'Ajoutez vos articles dans « ' + t('stock') + ' ».'}</p>`;
   $$('.produit').forEach(b => b.onclick = () => ajouterPanier(b.dataset.id));
 }
@@ -462,49 +589,57 @@ function montantLibre() {
 const totalPanier = () => PANIER.reduce((s, l) => s + arr(l.qte * l.pu), 0);
 function barrePanier() {
   const z = $('#barre-panier'); if (!z) return;
-  const n = PANIER.reduce((s, l) => s + l.qte, 0);
+  const n = PANIER.reduce((s, l) => s + l.qte, 0), nb = String(+n.toFixed(3)).replace('.', ',');
   z.className = 'barre-panier' + (n ? ' visible' : '');
-  z.innerHTML = n ? `<button class="bp-info" id="bp-voir"><b>${nombre(n)}</b> ${t('articles').toLowerCase()} · <b>${fmt(totalPanier())}</b></button><button class="btn primaire" id="bp-payer">${t('payer')}</button>` : '';
-  if (n) { $('#bp-voir').onclick = voirPanier; $('#bp-payer').onclick = payer; }
+  z.innerHTML = n ? `<button id="bp-ouvrir"><span><small>${nb} ${t(n > 1 ? 'articles' : 'article').toLowerCase()}</small><b>${fmt(totalPanier())}</b></span><span class="go">${t('payer')} ${ICO('<path d="M5 12h14M13 6l6 6-6 6"/>')}</span></button>` : '';
+  if (n) $('#bp-ouvrir').onclick = payer;
+  $$('.produit').forEach(b => { const l = PANIER.find(x => x.aid === b.dataset.id && x.qte > 0); b.classList.toggle('pris', !!l);
+    let q = $('.p-qte', b); if (!l) { if (q) q.remove(); return; } if (!q) { q = document.createElement('span'); q.className = 'p-qte'; b.appendChild(q); } q.textContent = String(l.qte).replace('.', ','); });
 }
-function voirPanier() {
-  const rendre = f => {
-    $('#pl', f).innerHTML = PANIER.map((l, i) => `<div class="pl"><div class="pl-nom">${esc(l.nom)}</div>
-      <div class="pl-ctrl"><button type="button" data-m="${i}">−</button><input type="text" inputmode="decimal" data-q="${i}" value="${l.qte}"><button type="button" data-p="${i}">+</button>
-      <span>×</span><input type="text" inputmode="numeric" data-pu="${i}" value="${l.pu}" class="pu"><button type="button" class="suppr" data-s="${i}">×</button></div></div>`).join('') || '<p class="muet">—</p>';
-    $('#pl-tot', f).textContent = fmt(totalPanier());
-    $$('[data-m]', f).forEach(b => b.onclick = () => { const l = PANIER[b.dataset.m]; l.qte = Math.max(1, l.qte - 1); rendre(f); });
-    $$('[data-p]', f).forEach(b => b.onclick = () => { PANIER[b.dataset.p].qte++; rendre(f); });
-    $$('[data-s]', f).forEach(b => b.onclick = () => { PANIER.splice(+b.dataset.s, 1); rendre(f); barrePanier(); if (!PANIER.length) fermerFeuille(); });
-    $$('[data-q]', f).forEach(i => i.onchange = () => { PANIER[i.dataset.q].qte = Math.max(0, num(i.value)); rendre(f); });
-    $$('[data-pu]', f).forEach(i => i.onchange = () => { PANIER[i.dataset.pu].pu = Math.max(0, arr(num(i.value))); rendre(f); });
-    barrePanier();
-  };
-  feuille({ titre: t('panier'), corps: `<div id="pl"></div><div class="total-l"><span>${t('total')}</span><b id="pl-tot"></b></div>`,
-    boutons: [[t('payer'), 'primaire', () => { fermerFeuille(); payer(); }], [t('vider'), 'danger-l', async () => { fermerFeuille(); if (await confirmer(t('vider') + ' ?')) { PANIER = []; barrePanier(); } }]], onOuvert: rendre });
-}
+/* Billets proposés : le compte juste, puis les sommes rondes au-dessus */
+const billets = total => [total, ...[...new Set([500, 1000, 5000, 10000, 20000].map(b => Math.ceil(total / b) * b))].filter(x => x > total).sort((a, b) => a - b).slice(0, 3)];
+/* Panier et paiement dans la même fenêtre */
 function payer() {
   PANIER = PANIER.filter(l => l.qte > 0);
-  const total = totalPanier(); if (!total) return;
+  if (!PANIER.length) return;
   let mode = 'esp';
-  feuille({ titre: t('payer') + ' — ' + fmt(total),
-    corps: `<div class="modes">${[['esp', t('especes')], ['mm', t('mobile')], ['credit', t('aCredit')]].map(([k, x]) => `<button type="button" data-mode="${k}" class="${k === mode ? 'actif' : ''}">${x}</button>`).join('')}</div>
-      <div id="z-esp">${champ(t('montantRecu'), 'recu', '', 'text', 'inputmode="numeric"')}<div class="rendu" id="rendu"></div></div>
+  const icones = { esp: '<path d="M2 6h20v12H2z"/><circle cx="12" cy="12" r="3"/>', mm: '<path d="M7 2h10v20H7zM11 18.5h2"/>', credit: '<path d="M4 3h16v18H4zM8 8h8M8 12h8M8 16h4"/>' };
+  feuille({ titre: t('panier'),
+    corps: `<div id="pl"></div><div class="total-l"><span>${t('total')}</span><b id="pl-tot"></b></div>
+      <div class="modes">${[['esp', t('especes')], ['mm', t('mobile')], ['credit', t('aCredit')]].map(([k, x]) => `<button type="button" data-mode="${k}">${ICO(icones[k])}${x}</button>`).join('')}</div>
+      <div id="z-esp">${champ(t('montantRecu'), 'recu', '', 'text', 'inputmode="numeric"')}<div class="billets" id="billets"></div><div class="rendu" id="rendu"></div></div>
       <div id="z-credit" class="cache">
         <label class="champ">${t('client')}<input type="text" name="client" list="dl-cli" placeholder="${t('nom')}"></label><datalist id="dl-cli">${S.clients.map(c => `<option value="${esc(c.nom)}">`).join('')}</datalist>
         ${champ(t('tel'), 'tel', '', 'tel', 'placeholder="70 00 00 00"')}${champ(t('acompte'), 'acompte', '', 'text', 'inputmode="numeric" placeholder="0"')}<div class="rendu" id="reste"></div></div>`,
-    boutons: [[t('enregistrer'), 'primaire', f => enregistrerVente(f, mode, total)], [t('annuler'), '', fermerFeuille]],
+    boutons: [[t('enregistrer'), 'primaire valider', f => { PANIER = PANIER.filter(l => l.qte > 0); const total = totalPanier(); if (!total) throw new Error(t('panier') + ' ?'); enregistrerVente(f, mode, total); }],
+      [t('vider'), 'danger-l', async () => { fermerFeuille(); if (await confirmer(t('vider') + ' ?')) { PANIER = []; barrePanier(); } }]],
     onOuvert: f => {
       const maj = () => {
+        const total = totalPanier(); $('#pl-tot', f).textContent = fmt(total);
         $('#z-esp', f).classList.toggle('cache', mode !== 'esp'); $('#z-credit', f).classList.toggle('cache', mode !== 'credit');
-        $$('[data-mode]', f).forEach(b => b.classList.toggle('actif', b.dataset.mode === mode));
-        const r = arr(num(f.recu.value)); $('#rendu', f).innerHTML = r ? (r >= total ? `${t('monnaie')} : <b>${fmt(r - total)}</b>` : `<span class="rouge">− ${fmt(total - r)}</span>`) : '';
-        $('#reste', f).innerHTML = `${t('resteCredit')} : <b>${fmt(total - arr(num(f.acompte.value)))}</b>`;
+        $$('[data-mode]', f).forEach(b => { b.classList.toggle('actif', b.dataset.mode === mode); b.setAttribute('aria-pressed', b.dataset.mode === mode); });
+        const r = arr(num(f.recu.value));
+        $('#billets', f).innerHTML = billets(total).map(x => `<button type="button" data-billet="${x}" class="${x === r ? 'actif' : ''}">${nombre(x)}</button>`).join('');
+        $$('[data-billet]', f).forEach(b => b.onclick = () => { f.recu.value = b.dataset.billet; maj(); });
+        $('#rendu', f).classList.toggle('manque', !!r && r < total);
+        $('#rendu', f).innerHTML = r ? (r >= total ? `<span>${t('monnaie')}</span><b>${fmt(r - total)}</b>` : `<span>${t('montantRecu')}</span><b>− ${fmt(total - r)}</b>`) : '';
+        $('#reste', f).innerHTML = `<span>${t('resteCredit')}</span><b>${fmt(Math.max(0, total - arr(num(f.acompte.value))))}</b>`;
+        barrePanier();
+      };
+      const rendre = () => {
+        if (!PANIER.length) { fermerFeuille(); barrePanier(); return; }
+        $('#pl', f).innerHTML = PANIER.map((l, i) => `<div class="pl"><div class="pl-txt">${esc(l.nom)}<span><input type="text" inputmode="numeric" data-pu="${i}" value="${l.pu}" class="pu" aria-label="${t('prix')}"> F</span></div>
+          <div class="pl-ctrl"><button type="button" data-m="${i}" aria-label="−1">−</button><input type="text" inputmode="decimal" data-q="${i}" value="${String(l.qte).replace('.', ',')}" aria-label="${t('qte')}"><button type="button" data-p="${i}" aria-label="+1">+</button></div></div>`).join('');
+        $$('[data-m]', f).forEach(b => b.onclick = () => { const l = PANIER[b.dataset.m]; if (l.qte > 1) l.qte = +(l.qte - 1).toFixed(3); else PANIER.splice(+b.dataset.m, 1); rendre(); });
+        $$('[data-p]', f).forEach(b => b.onclick = () => { const l = PANIER[b.dataset.p]; l.qte = +(l.qte + 1).toFixed(3); rendre(); });
+        $$('[data-q]', f).forEach(i => i.oninput = () => { PANIER[i.dataset.q].qte = Math.max(0, num(i.value)); maj(); });
+        $$('[data-pu]', f).forEach(i => i.oninput = () => { PANIER[i.dataset.pu].pu = Math.max(0, arr(num(i.value))); maj(); });
+        maj();
       };
       $$('[data-mode]', f).forEach(b => b.onclick = () => { mode = b.dataset.mode; maj(); if (mode === 'credit') f.client.focus(); });
       f.recu.oninput = maj; f.acompte.oninput = maj;
       f.client.onchange = () => { const c = S.clients.find(x => x.nom.toLowerCase() === f.client.value.trim().toLowerCase()); if (c) { f.tel.value = c.tel || ''; } };
-      maj();
+      rendre();
     } });
 }
 function enregistrerVente(f, mode, total) {
@@ -600,12 +735,15 @@ function vueCredit() {
   const q = RECH_C.toLowerCase();
   const l = S.clients.map(c => ({ c, d: detteClient(c.id) })).filter(x => !q || x.c.nom.toLowerCase().includes(q)).sort((a, b) => b.d - a.d);
   $('#vue').innerHTML = `
-    <div class="kpi orange large"><span>${t('doitTotal')}</span><b>${fmt(totalCredits())}</b></div>
+    <div class="bande noir"><span class="lib">${t('doitTotal')}</span><b class="val">${fmt(totalCredits())}</b><span class="sous">${l.filter(x => x.d > 0).length} ${t('client').toLowerCase()}${S.langue === 'fr' && l.filter(x => x.d > 0).length > 1 ? 's' : ''}</span></div>
     <div class="recherche"><input type="search" id="rech-c" placeholder="${t('rechercher')}" value="${esc(RECH_C)}"><button class="btn" id="nouv-c">+ ${t('client')}</button></div>
-    <div class="liste">${l.filter(x => x.d > 0 || q).map(x => `<div class="item" data-id="${x.c.id}"><div class="i-txt"><b>${esc(x.c.nom)}</b><small>${esc(x.c.tel || '')}</small></div><span class="pastille ${x.d > 0 ? 'orange' : 'vert'}">${fmt(x.d)}</span></div>`).join('') || `<p class="muet">${t('aucunClient')}</p>`}</div>
+    <div class="liste">${l.filter(x => x.d > 0 || q).map(x => `<div class="cli"><button class="cli-h" data-cli="${x.c.id}"><span class="lettre">${esc(x.c.nom.charAt(0).toUpperCase())}</span><span class="i-txt"><b>${esc(x.c.nom)}</b><small>${esc(x.c.tel || '')}</small></span><span class="doit">${fmt(x.d)}</span></button>
+      ${x.d > 0 ? `<div class="deux"><button class="btn primaire" data-cli="${x.c.id}">${t('encaisser')}</button><button class="btn" data-rap="${x.c.id}">${t('rappel')}</button></div>` : ''}</div>`).join('') || `<p class="muet">${t('aucunClient')}</p>`}</div>
     ${l.some(x => x.d <= 0) && !q ? `<details><summary class="muet">Clients à jour (${l.filter(x => x.d <= 0).length})</summary><div class="liste">${l.filter(x => x.d <= 0).map(x => `<div class="item" data-id="${x.c.id}"><div class="i-txt"><b>${esc(x.c.nom)}</b></div><span class="pastille vert">0 F</span></div>`).join('')}</div></details>` : ''}`;
   $('#rech-c').oninput = e => { RECH_C = e.target.value; vueCredit(); const i = $('#rech-c'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); };
   $('#nouv-c').onclick = () => formClient();
+  $$('[data-cli]').forEach(x => x.onclick = () => ficheClient(x.dataset.cli));
+  $$('[data-rap]').forEach(x => x.onclick = () => rappeler(x.dataset.rap));
   $$('.item').forEach(x => x.onclick = () => ficheClient(x.dataset.id));
 }
 function formClient(c) {
@@ -613,6 +751,10 @@ function formClient(c) {
   feuille({ titre: c ? c.nom : t('nouveauClient'), corps: champ(t('nom'), 'nom', c ? c.nom : '', 'text', 'required') + champ(t('tel'), 'tel', c ? c.tel : '', 'tel'),
     boutons: [[t('enregistrer'), 'primaire', f => { const nom = f.nom.value.trim(); if (!nom) throw new Error(t('nom') + ' ?');
       if (c) Object.assign(c, { nom, tel: f.tel.value.trim() }); else S.clients.push({ id: uid(), nom, tel: f.tel.value.trim() }); sauver(); fermerFeuille(); vueCredit(); }]] });
+}
+function rappeler(id) {
+  const c = clientDe(id), d = detteClient(id);
+  window.open(lienWa(c.tel, `Bonjour ${c.nom},\n${S.boutique.nom || 'La boutique'} vous rappelle que votre crédit est de *${nombre(d)} F*.\nMerci de passer le régler. / I ni ce !`), '_blank');
 }
 function ficheClient(id) {
   const c = clientDe(id); const d = detteClient(id);
@@ -623,7 +765,7 @@ function ficheClient(id) {
       <h4>${t('historique')}</h4>${h.map(x => `<div class="ligne petit"><span>${dateFr(x.date)} — ${esc(x.txt)}</span><b class="${x.s === '+' ? 'orange' : 'vert'}">${x.s} ${fmt(x.m)}</b></div>`).join('') || '<p class="muet">—</p>'}`,
     boutons: [...(d > 0 ? [[t('rembourser'), 'primaire', f => { const m = arr(num(f.m.value)); if (m <= 0) throw new Error(t('montant') + ' ?'); if (m > d) throw new Error('> ' + fmt(d));
         S.reglements.push({ id: uid(), date: new Date().toISOString(), clientId: id, montant: m, mode: f.mode.value }); sauver(); fermerFeuille(); toast(t('rembourser') + ' ✓ ' + fmt(m), 'ok'); vueCredit(); }],
-      [t('rappel'), 'wa', () => window.open(lienWa(c.tel, `Bonjour ${c.nom},\n${S.boutique.nom || 'La boutique'} vous rappelle que votre crédit est de *${nombre(d)} F*.\nMerci de passer le régler. / I ni ce !`), '_blank')]] : []),
+      [t('rappel'), 'wa', () => rappeler(id)]] : []),
       [t('modifier'), '', () => formClient(c)]] });
 }
 
@@ -639,7 +781,7 @@ function vuePlus() {
     ${item('rapports', ICO('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'), t('rapports'), true)}
     ${item('parametres', ICO('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>'), t('parametres') + ' · ' + t('sauvegarde'), false)}
     </div>
-    <div class="carte centre petit muet">TERIYATECH Boutique — conçu par <b>TERIYATECH-Services</b>, Markala · 69 53 69 06</div>`;
+    <div class="carte centre petit muet">TERIYATECH Boutique — conçu par <b>TERIYATECH-Services</b>, Markala · 79 17 96 88</div>`;
   $$('.menu-item').forEach(b => b.onclick = () => { if (['achats', 'depenses', 'rapports'].includes(b.dataset.v) && !exigerPro()) return; aller(b.dataset.v); });
 }
 
@@ -700,7 +842,7 @@ function vueDepenses() {
   const m = auj().slice(0, 7);
   const l = S.depenses.slice().sort((a, b) => b.date.localeCompare(a.date));
   const ceMois = l.filter(x => x.date.slice(0, 7) === m).reduce((s, x) => s + x.montant, 0);
-  $('#vue').innerHTML = `<div class="kpi rouge large"><span>${t('depenses')} — ${t('mois').toLowerCase()}</span><b>${fmt(ceMois)}</b></div>
+  $('#vue').innerHTML = `<div class="bande rouge-f"><span class="lib">${t('depenses')} — ${t('mois').toLowerCase()}</span><b class="val">${fmt(ceMois)}</b></div>
     <div class="recherche"><button class="btn primaire" id="nouv-d" style="flex:1">${t('nouvelleDepense')}</button></div>
     <div class="liste">${l.slice(0, 60).map(x => `<div class="item" data-id="${x.id}"><div class="i-txt"><b>${esc(x.cat)}</b><small>${dateFr(x.date)}${x.note ? ' · ' + esc(x.note) : ''}</small></div><span class="pastille rouge">${fmt(x.montant)}</span></div>`).join('') || '<p class="muet">—</p>'}</div>
     <p class="petit muet">N'inscrivez ici que les dépenses de la boutique. L'argent pris pour la famille n'est pas une dépense de la boutique.</p>`;
@@ -761,10 +903,11 @@ function vueParametres() {
     <div class="carte"><h4>${st && !st.expire ? t('pro') + ' ' + iconePro() : t('gratuit')}</h4>
       <div class="ligne"><span>${t('idAppareil')}</span><b class="mono">${esc(S.deviceId)}</b></div>
       ${st ? `<div class="ligne"><span>${st.expire ? 'Expirée le' : 'Valable'}</span><b class="${st.expire ? 'rouge' : 'vert'}">${st.aVie ? 'à vie' : "jusqu'au " + dateFr(st.expiration)}</b></div>` : ''}
+      ${!st && LIC.ancien(S.licence.code) ? '<p class="avis">Votre ancien code Pro doit être remplacé. Contactez TERIYATECH-Services au <b>79 17 96 88</b> pour recevoir le nouveau. Vos données sont conservées.</p>' : ''}
       <button class="btn" id="b-lic">${t('activer')}</button></div>
     <div class="carte"><h4>${t('sauvegarde')}</h4><p class="petit">Vos données sont <b>seulement sur cet appareil</b>. Faites une copie chaque semaine et envoyez-la-vous par WhatsApp ou gardez-la sur une clé USB. Si le téléphone est perdu ou cassé, cette copie permet de tout récupérer.</p>
       <button class="btn primaire" id="b-exp">${t('exporter')}</button> <label class="btn">${t('importer')}<input type="file" id="b-imp" accept=".json,application/json" hidden></label></div>
-    <div class="carte centre petit muet">TERIYATECH Boutique v1.0 — TERIYATECH-Services, Markala — 69 53 69 06</div>`;
+    <div class="carte centre petit muet">TERIYATECH Boutique v1.1 — TERIYATECH-Services, Markala — 79 17 96 88</div>`;
   $('#f-b').onsubmit = e => { e.preventDefault(); const f = e.target;
     if (f.pin.value && !/^\d{4,6}$/.test(f.pin.value)) return toast(t('codeSecret') + ' : 4–6 chiffres', 'err');
     S.boutique = { nom: f.nom.value.trim(), tel: f.tel.value.trim(), adresse: f.adresse.value.trim() }; S.langue = f.langue.value; S.pin = f.pin.value; sauver(); chrome(); aller('parametres'); toast(t('enregistrer') + ' ✓', 'ok'); };
@@ -773,12 +916,12 @@ function vueParametres() {
   $('#b-imp').onchange = importer;
 }
 function ecranLicence() {
-  feuille({ titre: t('activer'), corps: `<p>1. Donnez ce numéro à TERIYATECH-Services (69 53 69 06) :</p><div class="grosse-val mono">${esc(S.deviceId)}</div>
-      <p>2. Tapez le code reçu :</p>${champ(t('codePro'), 'code', S.licence.code, 'text', 'placeholder="XXXX-XXXX-XXXX-X" style="text-transform:uppercase;font-family:monospace;font-size:18px"')}`,
+  feuille({ titre: t('activer'), corps: `<p>1. Donnez ce numéro à TERIYATECH-Services (79 17 96 88) :</p><div class="grosse-val mono">${esc(S.deviceId)}</div>
+      <p>2. Collez ou tapez le code reçu :</p><label class="champ">${t('codePro')}<textarea class="code" name="code" rows="3" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX-…">${esc(LIC.ancien(S.licence.code) ? '' : S.licence.code)}</textarea></label><p class="petit muet" style="margin:0">Le plus simple : copiez le code reçu par WhatsApp et collez-le ici.</p>`,
     boutons: [[t('activer'), 'primaire', f => { const r = LIC.verifier(S.deviceId, f.code.value);
-      if (!r) throw new Error('Code incorrect pour cet appareil.'); if (!r.aVie && r.expiration < auj()) throw new Error('Ce code a expiré le ' + dateFr(r.expiration) + '.');
+      if (!r) throw new Error(LIC.ancien(f.code.value) ? 'Ancien code : demandez le nouveau au 79 17 96 88.' : 'Code incorrect pour cet appareil.'); if (!r.aVie && r.expiration < auj()) throw new Error('Ce code a expiré le ' + dateFr(r.expiration) + '.');
       S.licence = { code: f.code.value.toUpperCase().trim(), active: new Date().toISOString() }; sauver(); fermerFeuille(); chrome(); toast('Version Pro activée ✓ ' + (r.aVie ? '(à vie)' : "jusqu'au " + dateFr(r.expiration)), 'ok'); aller(VUE === 'plus' ? 'plus' : VUE); }],
-      ['WhatsApp', 'wa', () => window.open(lienWa('69536906', `Bonjour TERIYATECH, je veux la version Pro de TERIYATECH Boutique.\nBoutique : ${S.boutique.nom}\nNuméro de l'appareil : ${S.deviceId}`), '_blank')]] });
+      ['WhatsApp', 'wa', () => window.open(lienWa('79179688', `Bonjour TERIYATECH, je veux la version Pro de TERIYATECH Boutique.\nBoutique : ${S.boutique.nom}\nNuméro de l'appareil : ${S.deviceId}`), '_blank')]] });
 }
 async function exporter() {
   const nom = `boutique_${(S.boutique.nom || 'copie').replace(/[^\w]+/g, '_')}_${auj()}.json`;
