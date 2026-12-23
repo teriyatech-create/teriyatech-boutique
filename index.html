@@ -390,8 +390,9 @@ const DB = {
   }
 };
 let minuterie = null;
+let PRETE = false;                              // vrai une fois l'écran de bienvenue rempli
 function sauver() { clearTimeout(minuterie); minuterie = setTimeout(() => DB.ecrire(S).catch(() => toast('Enregistrement impossible sur cet appareil.', 'err')), 200); }
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && S) DB.ecrire(S); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && PRETE) DB.ecrire(S); });
 
 function etatNeuf() {
   return { v: 1, cree: new Date().toISOString(), deviceId: LIC.nouvelId(), langue: 'fr', pin: '', licence: { code: '' },
@@ -499,6 +500,7 @@ function aller(v) {
 }
 const titreVue = () => { $('#nom-boutique').textContent = VUE === 'accueil' ? (S.boutique.nom || 'TERIYATECH Boutique') : t(VUE); };
 function chrome() {
+  PRETE = true;
   titreVue();
   $('#statut-pro').innerHTML = estPro() ? iconePro() : `<button class="lien-pro" onclick="ecranLicence()">${t('gratuit')}</button>`;
   $('#nav').innerHTML = NAV.map(([k, i]) => `<button data-v="${k}">${i}<span>${t(k)}</span></button>`).join('');
@@ -907,7 +909,7 @@ function vueParametres() {
       <button class="btn" id="b-lic">${t('activer')}</button></div>
     <div class="carte"><h4>${t('sauvegarde')}</h4><p class="petit">Vos données sont <b>seulement sur cet appareil</b>. Faites une copie chaque semaine et envoyez-la-vous par WhatsApp ou gardez-la sur une clé USB. Si le téléphone est perdu ou cassé, cette copie permet de tout récupérer.</p>
       <button class="btn primaire" id="b-exp">${t('exporter')}</button> <label class="btn">${t('importer')}<input type="file" id="b-imp" accept=".json,application/json" hidden></label></div>
-    <div class="carte centre petit muet">TERIYATECH Boutique v1.1 — TERIYATECH-Services, Markala — 79 17 96 88</div>`;
+    <div class="carte centre petit muet">TERIYATECH Boutique v1.1.1 — TERIYATECH-Services, Markala — 79 17 96 88</div>`;
   $('#f-b').onsubmit = e => { e.preventDefault(); const f = e.target;
     if (f.pin.value && !/^\d{4,6}$/.test(f.pin.value)) return toast(t('codeSecret') + ' : 4–6 chiffres', 'err');
     S.boutique = { nom: f.nom.value.trim(), tel: f.tel.value.trim(), adresse: f.adresse.value.trim() }; S.langue = f.langue.value; S.pin = f.pin.value; sauver(); chrome(); aller('parametres'); toast(t('enregistrer') + ' ✓', 'ok'); };
@@ -967,7 +969,9 @@ function verrou() {
   if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
   const d = await DB.lire().catch(() => null);
   S = d ? normaliser(d) : etatNeuf();
-  if (!d) return accueilPremier();
+  // boutique jamais configurée (écran de bienvenue quitté en cours de route) : on le réaffiche
+  const vide = !S.boutique.nom && !['articles', 'clients', 'ventes', 'depenses', 'achats'].some(k => S[k].length);
+  if (!d || vide) return accueilPremier();
   if (S.pin) return verrou();
   $('#app').classList.remove('cache'); chrome(); aller('accueil');
 })();
